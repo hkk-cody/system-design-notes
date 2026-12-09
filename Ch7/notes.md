@@ -159,7 +159,7 @@ DB 한 대라면 `auto_increment` 기본 키로 충분해요. 하지만 분산 �
 
 ID 생성기는 **필수(mission-critical) 컴포넌트**예요. 멈추면 새 데이터를 저장할 수 없으니 **아주 높은 가용성**이 필요해요. 이중화와 장애 조치(failover)를 고려해야 해요.
 
-> 💡 **보충 (실무 변형):** 스노플레이크 아이디어는 여러 곳에서 변형해서 써요. 예를 들어 Discord는 스노플레이크 형식 ID를 쓰는데, **타임스탬프 42비트(Discord epoch = 2015-01-01, `1420070400000`) + 워커 ID 5비트 + 프로세스 ID 5비트 + 증가값 12비트**로 나눠요(https://docs.discord.com/developers/reference). 또 Instagram은 PostgreSQL 안에서 (타임스탬프 + 샤드 ID + 시퀀스) 구조의 ID를 만들었다고 소개한 적이 있어요(2011년 "Sharding & IDs at Instagram", 41비트 시간 + 13비트 샤드 ID + 10비트 시퀀스로 알려져 있지만 원문 페이지는 열리지 않아 확인 필요). 원리는 모두 **"시간 + 생성 위치 + 순번"**을 비트로 나눠 담는 거예요.
+> 💡 **보충 (실무 변형):** 스노플레이크 아이디어는 여러 곳에서 변형해서 써요. 예를 들어 Discord는 스노플레이크 형식 ID를 쓰는데, **타임스탬프 42비트(Discord epoch = 2015-01-01, `1420070400000`) + 워커 ID 5비트 + 프로세스 ID 5비트 + 증가값 12비트**로 나눠요(https://docs.discord.com/developers/reference). 또 Instagram은 PostgreSQL 안에서 (타임스탬프 + 샤드 ID + 시퀀스) 구조의 ID를 만들었다고 소개한 적이 있어요(2011년 "Sharding & IDs at Instagram", 41비트 시간 + 13비트 샤드 ID + 10비트 시퀀스. [보관본](https://web.archive.org/web/20231226180337/https://instagram-engineering.com/sharding-ids-at-instagram-1cf5a71e5a5c)에서 확인). 원리는 모두 **"시간 + 생성 위치 + 순번"**을 비트로 나눠 담는 거예요.
 
 ---
 
