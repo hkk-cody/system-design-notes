@@ -287,6 +287,8 @@
 >
 > 사이트의 "트라이 노드를 동적으로 갱신"은 앞에서 본 것처럼 **조상 노드까지 함께 갱신**해야 해서 비용이 크다는 점을 기억해 두세요.
 
+> ⚠️ **검토 (스트림 처리 예시):** 원서는 스트림 처리 시스템의 예로 하둡 맵리듀스, Spark Streaming, Storm, Kafka를 함께 들어요. 하지만 **하둡 맵리듀스는 배치 처리** 프레임워크이고, **Kafka의 핵심은 이벤트를 저장·전달하는 분산 로그(메시지 큐)**예요(처리 기능은 Kafka Streams 라이브러리가 따로 제공해요). 실시간 집계 자체는 Spark Streaming, Flink, Storm, Kafka Streams 같은 스트림 처리기가 맡고, Kafka는 그 앞단에서 데이터를 공급하는 역할로 보는 게 정확해요. (근거: [Apache Hadoop MapReduce 문서](https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html), [Apache Kafka 소개](https://kafka.apache.org/intro))
+
 ---
 
 ## 핵심 정리

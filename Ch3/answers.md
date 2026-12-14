@@ -248,7 +248,7 @@ notes의 4단계 내용(병목, 요약, 개선안, 오류 처리, 운영 이슈,
 - **시작할 때 계획을 말해요.** "5분 정도 요구사항을 확인하고, 15분 개략 설계, 나머지는 상세 설계로 갈게요." 면접관도 흐름을 예측할 수 있어요.
 - **시계를 보는 체크포인트**를 정해요. 예: 10분에 요구사항 끝, 25분에 개략 설계 끝, 40분에 마무리 시작.
 - **한 주제에 갇히면** 표시하고 넘어가요. "이 부분은 나중에 돌아올게요."
-- 실제 면접에서는 자기소개와 마지막 질문 시간이 빠지기도 해서 **설계 시간은 45분보다 짧을 수 있어요.** (회사마다 달라서 확인 필요)
+- 실제 면접에서는 자기소개와 마지막 질문 시간이 빠져서 **설계 시간은 45분보다 짧아요.** Meta 공식 안내에 따르면 설계 면접은 45분이고, 면접관은 보통 **마지막 5분을 지원자 질문**에 써요. 같은 글에서 다른 기술 면접도 자기소개에 5분을 잡아요. 그러니 실제 설계 시간은 **35분 안팎**으로 보고 계획해요. 다른 회사도 구조가 비슷하다고들 하지만 공식 자료로 확인한 건 Meta뿐이에요. (출처: [Meta Careers – Preparing for your Software Engineering Interview at Meta](https://www.metacareers.com/blog/preparing-for-your-software-engineering-interview-at-meta/), 2022년 10월 갱신)
 
 **60분이면?** 원서는 45분 배분만 제시해요. 아래는 **같은 비율을 늘린 예시**일 뿐이에요.
 
@@ -291,7 +291,12 @@ Hello Interview는 면접관이 **외운 답을 경계**해서, 추론을 파고
 | **고집 (stubbornness)** | 면접관 피드백을 받아들이지 않음 |
 | **바로 답하기** | 요구사항을 묻지 않고 설계부터 시작 |
 
-**참고:** 직급이 높을수록 면접관이 기대하는 주도성과 깊이가 커져요. Hello Interview도 스태프 이상 면접은 접근을 달리해야 한다고 해요. 다만 회사·직급별 구체 기준은 공개된 공식 자료가 드물어서 **확인 필요**예요.
+**참고:** 직급이 높을수록 면접관이 기대하는 주도성과 깊이가 커져요. Hello Interview는 이렇게 나눠요.
+- **미드레벨:** 넓은 기초 지식이 중요해요. 요구사항부터 개략 설계까지는 지원자가 이끌고, 후반에는 면접관이 질문으로 방향을 잡아요.
+- **시니어:** 기초는 안다고 보고 시작해요. **두 군데 정도를 깊게** 파고들고, 설계의 한계를 스스로 짚는 주도성을 기대해요.
+- **스태프 이상:** 여러 영역에서 깊이를 기대하고, **면접 거의 전체를 지원자가 이끌어야** 해요.
+
+interviewing.io도 시니어 이상이면 지원자가 면접을 더 많이 이끄는 게 좋은 신호라고 해요. 다만 이 기준들은 면접 준비 업체의 정리예요. 회사별 공식 평가 기준은 공개되지 않았어요. (출처: [Hello Interview – What is Expected at Each Level](https://www.hellointerview.com/blog/the-system-design-interview-what-is-expected-at-each-level), [interviewing.io – System Design Interview Guide](https://interviewing.io/guides/system-design-interview))
 
 > 출처: [ByteByteGo – A Framework for System Design Interviews](https://bytebytego.com/courses/system-design-interview/a-framework-for-system-design-interviews), [Hello Interview – Introduction (Interviewer Rubric)](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction)
 
@@ -388,7 +393,7 @@ Hello Interview는 면접관이 **외운 답을 경계**해서, 추론을 파고
 
 | | 해시 후 앞 7자리 + 충돌 해소 | 유일 ID + Base 62 변환 |
 |---|---|---|
-| 충돌 | 있어요 (DB 확인 필요) | 없어요 |
+| 충돌 | 있어요 (저장 전 DB 조회로 검사) | 없어요 |
 | 필요한 것 | 충돌 검사 (블룸 필터로 줄일 수 있어요) | 분산 ID 생성기 (→ [Ch7 notes](../Ch7/notes.md)) |
 | 단점 | 충돌 검사 비용 | 다음 URL 예측 가능 |
 

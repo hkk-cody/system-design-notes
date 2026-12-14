@@ -13,7 +13,11 @@
 
 2020년 기준 Gmail의 활성 사용자는 **18억 명**, Outlook은 전 세계 **4억 명**이었어요.
 
-> ⚠️ **검토 (수치):** 두 수치(Gmail 18억, Outlook 4억)는 Google·Microsoft의 1차 발표를 찾지 못했어요. 통계 사이트마다 연도와 값이 제각각이라 **확인 필요**로 남겨 둘게요. 참고로 공식 확인되는 최근 값은 Gmail이 2018년 10월 트위터로 발표한 **활성 사용자 15억 명**이에요(근거: https://www.androidpolice.com/2018/10/26/gmail-now-1-5-billion-active-users/ ). "이메일 서비스는 수억~수십억 명 규모"라는 감만 잡으면 충분해요.
+> ⚠️ **검토 (수치):** 원문은 "2020년 기준 Gmail 18억, Outlook 4억"이라고 했지만, 두 수치 모두 **2020년 1차 발표는 없어요.** 회사가 직접 밝힌 마지막 공식 수치는 이래요.
+> - **Gmail:** 2018년 10월 Gmail 공식 트위터가 발표한 **활성 사용자 15억 명**이 마지막이에요(근거: https://www.androidpolice.com/2018/10/26/gmail-now-1-5-billion-active-users/ ). "18억"은 위키백과·통계 사이트에 퍼진 값인데, 위키백과도 2025년 언론 기사를 근거로 들 뿐 Google 발표는 아니에요.
+> - **Outlook:** 4억은 Microsoft가 **2013년 5월** Hotmail → Outlook.com 이전을 끝내며 밝힌 **활성 계정 4억 개**예요. 2020년 수치가 아니에요(근거: https://learn.microsoft.com/en-us/archive/blogs/serverandtools/migrating-150-petabytes-of-email-in-6-weeks ). 그 뒤로 Microsoft가 Outlook.com만 따로 사용자 수를 발표한 자료는 찾지 못했어요.
+>
+> 제3자 통계 사이트의 값은 연도와 집계 기준(월간·일간 활성, 계정 수)이 제각각이에요. "이메일 서비스는 수억~수십억 명 규모"라는 감만 잡으면 충분해요.
 
 ---
 

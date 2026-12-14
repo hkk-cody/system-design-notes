@@ -50,7 +50,12 @@ notes에 한 문단 소개가 있어요. (→ [notes.md 「CAP 정리」의 PACE
 
 **알아둘 점**
 - PA/EL 시스템도 **설정으로 EL→EC 쪽으로 옮길 수 있어요.** 논문은 R + W를 늘리면 지연을 대가로 일관성을 얻지만, **R + W > N이어도 Gilbert & Lynch가 정의한 완전한 일관성은 얻을 수 없다**고 적었어요. (→ 5번)
-- 이 분류는 **2012년 당시 기본 설정** 기준이에요. MongoDB 등은 그 뒤 기본값과 복제 방식이 많이 바뀌어서, 지금 버전의 분류는 **확인 필요**예요.
+- 이 분류는 **2012년 당시 기본 설정** 기준이에요. 그 뒤 MongoDB는 기본값이 바뀌었어요. **5.0부터 기본 write concern이 `w: "majority"`**예요(아비터가 있어서 데이터 노드가 과반을 못 넘는 구성만 `w: 1`). 읽기는 기본적으로 **프라이머리(primary)**로 가고, 기본 read concern은 `local`이에요. ([MongoDB 기본값 문서](https://www.mongodb.com/docs/manual/reference/mongodb-defaults/), [Read Preference 문서](https://www.mongodb.com/docs/manual/core/read-preference/))
+  - **평상시(E):** 쓰기 응답 전에 과반 복제를 기다리니 지연을 내고 일관성을 택해요. 그래서 **EC**예요.
+  - **분할 시(P):** 소수 쪽에 남은 프라이머리는 과반 확인을 못 받아서 쓰기에 성공 응답을 못 줘요. 쓰기만 보면 **PC에 가까워요.** 다만 `local` 읽기는 문서에도 적혀 있듯 **나중에 롤백될 수 있는 데이터**를 돌려줄 수 있어요. 그래서 읽기까지 완전히 일관적이진 않아요.
+  - 정리하면 **2012년 기본값은 PA/EC, 현재 기본값은 "쓰기 기준 PC/EC에 가깝다"**고 볼 수 있어요. 다만 MongoDB가 PACELC 등급을 직접 밝힌 적은 없어요. [위키백과 PACELC 표](https://en.wikipedia.org/wiki/PACELC_design_principle)는 출처 없이 여전히 PA/EC로 적고 있어서, 이 정리는 위 공식 문서에 근거한 해석이에요.
+  - 참고로 [Jepsen의 MongoDB 4.2.6 분석(2020년 5월)](https://jepsen.io/analyses/mongodb-4.2.6)은 당시 기본값(`w:1`, `local`)에서 **성공 응답을 받은 쓰기가 장애 조치 때 사라질 수 있다**고 지적했어요. 5.0 이전 버전은 기본값이 `w:1`이라 따로 설정하지 않으면 이 위험이 그대로 있어요.
+  - Cassandra·Riak·HBase 등 나머지 시스템은 위키백과 표에도 논문 분류가 그대로 실려 있어요.
 
 (출처: [Abadi, "Consistency Tradeoffs in Modern Distributed Database System Design"](https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf))
 

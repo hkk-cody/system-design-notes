@@ -73,7 +73,7 @@
 
 > 💡 **보충 (최신 정보):**
 > - **APNs**는 예전 바이너리 프로토콜이 **2021년 3월 31일**에 종료되어 현재 **HTTP/2 기반 API**만 지원하고, 인증은 **토큰 기반(.p8 키, JWT)** 또는 **인증서 기반** 중 하나를 써요. (출처: Apple Developer 문서 *Sending notification requests to APNs* / 바이너리 프로토콜 종료일: PubNub *APNs2 Migration Guide*, https://www.pubnub.com/docs/general/resources/migration-guides/apns2-migration-guide)
-> - **FCM**은 예전 레거시 HTTP/XMPP API가 **2023년 6월 20일 지원 중단(deprecated)**되고 **2024년 6월 이후 단계적으로 종료**되어, 지금은 **HTTP v1 API**(OAuth2 단기 액세스 토큰 사용)를 써야 해요. FCM은 Android뿐 아니라 iOS(내부적으로 APNs 경유)·웹 푸시도 지원해요. (출처: Firebase FAQ, https://firebase.google.com/support/faq — "Which FCM APIs were deprecated on June 20, 2023…" / 공식 마이그레이션 가이드 *Migrate from legacy FCM APIs to HTTP v1*는 종료 시작일을 2024-07-22로 적고 있어요.)
+> - **FCM**은 예전 레거시 HTTP/XMPP API가 **2023년 6월 20일 지원 중단(deprecated)**되고 **2024년 7월 22일부터 단계적으로 종료**되어, 지금은 **HTTP v1 API**(OAuth2 단기 액세스 토큰 사용)를 써야 해요. FCM은 Android뿐 아니라 iOS(내부적으로 APNs 경유)·웹 푸시도 지원해요. (출처: Firebase 공식 마이그레이션 가이드 *Migrate from legacy FCM APIs to HTTP v1*, https://firebase.google.com/docs/cloud-messaging/migrate-v1.md.txt — 예전에 인용했던 Firebase FAQ에서는 이 항목이 지금 빠져 있어요. 2026년 현재 FCM의 추가 변화(등록 토큰 → FID 전환 등)는 [answers.md 2번](answers.md#2-fcm-http-v1은-레거시-api와-무엇이-다른가요-지금-fcm에서-바뀌고-있는-점은-무엇인가요) 참고)
 > - **Nexmo**는 2016년 Vonage에 인수되어 현재 **Vonage API**라는 이름으로 서비스돼요. (출처: No Jitter *Vonage Acquires Nexmo, Jumps Into CPaaS*, 2016-05, https://www.nojitter.com/cloud-infrastructure/vonage-acquires-nexmo-jumps-into-cpaas) **Mailchimp**의 트랜잭션 메일(가입 확인, 비밀번호 재설정 등) 기능은 **Mailchimp Transactional(구 Mandrill)**이에요.
 > - 원서는 **중국에서는 FCM을 쓸 수 없어서** JPush, PushY 같은 대체 서비스를 써야 한다고 짚어요. 그래서 제3자 서비스는 **쉽게 추가·교체할 수 있게(확장성)** 설계해야 해요.
 
