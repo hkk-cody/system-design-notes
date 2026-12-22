@@ -527,7 +527,7 @@ notes에는 "SendGrid, Mailchimp 같은 상용 서비스를 쓴다"까지만 있
 |---|---|---|
 | **SPF** (RFC 7208) | "이 IP는 우리 도메인 메일을 보내도 되는 서버다" | 우리 도메인 DNS TXT에 허용 서버 목록 (예: `include:sendgrid.net`) |
 | **DKIM** (RFC 6376) | "이 메일은 우리 도메인이 서명했고 중간에 바뀌지 않았다" | 발송 서비스가 비밀 키로 서명, 공개 키는 우리 DNS에 |
-| **DMARC** (RFC 7489) | "SPF나 DKIM이 **From 주소의 도메인과 일치(정렬)**해야 한다. 실패하면 이렇게 처리해라(`none`/`quarantine`/`reject`)" | `_dmarc.우리도메인` TXT |
+| **DMARC** (RFC 9989, 2026년 5월에 RFC 7489 대체) | "SPF나 DKIM이 **From 주소의 도메인과 일치(정렬)**해야 한다. 실패하면 이렇게 처리해라(`none`/`quarantine`/`reject`)" | `_dmarc.우리도메인` TXT |
 
 SPF·DKIM만으로는 "발송 서버의 도메인"을 증명할 뿐, 사용자가 보는 **From 주소**와 같다는 보장이 없어요. DMARC가 이 둘을 묶어요.
 
@@ -559,7 +559,7 @@ List-Unsubscribe-Post: List-Unsubscribe=One-Click
 - **스트림 분리:** 거래 메일(비밀번호 재설정)과 마케팅 메일을 **다른 서브도메인이나 IP**로 보내면, 마케팅 신고율이 올라가도 거래 메일 도달률이 덜 흔들려요. 9번의 "큐 분리"와 같은 생각이에요.
 - **IP 워밍업:** 새 전용 IP로 갑자기 대량 발송하면 의심받아요. 발송 서비스들은 며칠~몇 주에 걸쳐 양을 늘리라고 안내해요.
 
-(출처: [Google: Email sender guidelines](https://support.google.com/a/answer/81126), [Yahoo Sender Hub: Best Practices](https://senders.yahooinc.com/best-practices/), [Microsoft: Outlook's new requirements for high-volume senders](https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlooks-new-requirements-for-high%E2%80%90volume-senders/4399730), [RFC 8058](https://www.rfc-editor.org/rfc/rfc8058.html), [RFC 7208 (SPF)](https://www.rfc-editor.org/rfc/rfc7208.html), [RFC 6376 (DKIM)](https://www.rfc-editor.org/rfc/rfc6376.html), [RFC 7489 (DMARC)](https://www.rfc-editor.org/rfc/rfc7489.html))
+(출처: [Google: Email sender guidelines](https://support.google.com/a/answer/81126), [Yahoo Sender Hub: Best Practices](https://senders.yahooinc.com/best-practices/), [Microsoft: Outlook's new requirements for high-volume senders](https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlooks-new-requirements-for-high%E2%80%90volume-senders/4399730), [RFC 8058](https://www.rfc-editor.org/rfc/rfc8058.html), [RFC 7208 (SPF)](https://www.rfc-editor.org/rfc/rfc7208.html), [RFC 6376 (DKIM)](https://www.rfc-editor.org/rfc/rfc6376.html), [RFC 9989 (DMARC)](https://www.rfc-editor.org/rfc/rfc9989.html))
 
 ---
 

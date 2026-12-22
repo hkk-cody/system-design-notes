@@ -423,7 +423,7 @@ API 관점에서는, 클라이언트가 **같은 요청을 여러 번 보내도 
 > 💡 **보충 (실무에서 더 챙길 점):**
 > - **동시 요청:** 같은 키의 요청이 **동시에** 두 번 오면, 첫 요청이 아직 처리 중일 수 있어요. 이때 두 번째 요청에는 "처리 중"을 알리는 응답(예: **409 Conflict**)을 주고 나중에 다시 오게 해요. Stripe도 같은 키의 요청이 아직 실행 중이면 **409**를 돌려주고 결과를 저장하지 않으니, **같은 키·같은 파라미터로 잠시 뒤 재시도**하라고 안내해요.
 > - **키 보관 기간:** 키를 영원히 둘 수 없으니 일정 기간(Stripe API v1은 키를 **최소 24시간** 보관하고 그 뒤 정리할 수 있음) 뒤 삭제해요. 같은 키에 **다른 파라미터**를 보내면 Stripe는 오류를 돌려줘요.
-> - **표준화:** IETF httpapi WG에서 `Idempotency-Key` HTTP 헤더 표준 초안(draft-ietf-httpapi-idempotency-key-header)이 진행 중이에요. 2026년 11월 기준 아직 RFC가 아니에요.
+> - **표준화:** IETF httpapi WG에서 `Idempotency-Key` HTTP 헤더 표준 초안(draft-ietf-httpapi-idempotency-key-header)이 진행 중이에요. 2026년 11월 기준 09판이 최신이고 아직 RFC가 아니에요.
 > (https://docs.stripe.com/api/idempotent_requests, https://docs.stripe.com/error-low-level, https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/)
 
 **PSP 쪽 멱등성:** PSP에서도 앞서 본 **nonce**(결제 등록 시 보낸 UUID)로 멱등성을 적용해요. PSP는 **같은 nonce의 결제를 두 번 처리하지 않아요.**

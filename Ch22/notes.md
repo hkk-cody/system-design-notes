@@ -257,6 +257,8 @@ WHERE room_type_id = ${roomTypeId} AND hotel_id = ${hotelId}
 if (total_reserved + ${numberOfRoomsToReserve}) <= 110% * total_inventory
 ```
 
+> ⚠️ **검토 (`BETWEEN`과 체크아웃 날짜):** 사이트 SQL은 `date BETWEEN ${startDate} AND ${endDate}`로 양끝 날짜를 모두 포함해요. 그런데 `endDate`가 마지막 숙박일인지 체크아웃 날짜인지는 정의하지 않아요. 호텔에서 흔한 의미(체크아웃 날짜, 예: 4/28~4/30이면 2박)로 읽으면 체크아웃 날짜까지 **하루를 더 차감**해요. 재고는 "밤" 단위라서 `date >= ${startDate} AND date < ${endDate}`처럼 **반열린 구간**으로 쓰는 게 안전해요. 아래 예약 SQL도 마찬가지예요.
+
 **저장 용량 추정**
 
 | 항목 | 값 |

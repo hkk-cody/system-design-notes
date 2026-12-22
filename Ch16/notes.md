@@ -192,6 +192,8 @@ WHERE (latitude BETWEEN :lat - radius AND :lat + radius)
 >
 > 길이가 1 늘 때마다 5비트가 추가돼서 격자가 32분의 1 크기가 돼요. 원서는 반경이 정해지면 **격자가 반경보다 큰 가장 긴 지오해시**를 고른다고 설명해요. 예: 반경 500m는 길이 6(약 1.2km × 0.6km). (격자 크기는 적도 기준 최대값이에요. 같은 표가 Elasticsearch 문서에도 있어요: https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-geohashgrid-aggregation)
 
+> ⚠️ **검토 (반경 → 길이 표의 한계):** 표는 "20km → 길이 4"로 정하지만, 길이 4 격자의 세로는 약 19.5km라서 사용자가 격자 남북 경계에 붙어 있으면 **내 격자 + 이웃 8개**로도 반경 20km를 다 덮지 못해요. 또 격자 가로는 cos(위도)만큼 줄어서, 위도 약 70° 이상에서는 0.5km(길이 6)·2km(길이 5)도 부족해져요. Redis의 `GEOSEARCH`는 그래서 고위도(66°, 80° 초과)에서 격자를 한 단계씩 키우고, 이웃 격자가 검색 영역을 실제로 덮는지 확인해 부족하면 격자를 더 키워요(https://github.com/redis/redis/blob/unstable/src/geohash_helper.c). 계산은 [answers.md 4번](answers.md#4-내-격자와-이웃-8개만-조회하면-검색-반경이-항상-다-덮이나요-반경별-지오해시-길이-표는-믿어도-되나요) 참고.
+
 - 두 지오해시가 **공유하는 접두어(prefix)가 길수록 서로 가까워요.** 같은 접두어를 공유한다는 건 같은 작은 격자 안에 있다는 뜻이기 때문이에요.
 
 **한계: 경계 문제 (Boundary Issues)**

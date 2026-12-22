@@ -332,7 +332,7 @@ Gmail/Outlook 규모에서는 **IOPS(초당 입출력 횟수)**를 줄이려고 
 이 문제에서 **일관성은 필수 요구사항**이라, 분산 DB에서 **가용성을 희생하고 일관성을 택해요**(CAP 정리의 CP).
 그래서 **장애 조치(failover)나 네트워크 분할(partition)**이 일어나면, 영향받는 사용자는 **동기화/갱신 작업을 잠시 쓸 수 없어요.**
 
-> 💡 **보충 (원서 내용, 확인 필요):** 원서는 각 메일함(사용자)에 **리더(leader) 하나**를 두고, 장애 조치 중에는 새 리더가 정해질 때까지 해당 사용자의 동기화·갱신을 막는다고 설명하는 것으로 기억돼요(원문은 웹에서 확인하지 못했어요). 메일은 "보냈는데 안 보인다", "지웠는데 다시 보인다" 같은 불일치가 사용자에게 바로 드러나서 일관성이 중요해요.
+> 💡 **보충 (원서 내용):** 원서는 정확성을 위해 **메일함마다 주 서버(primary) 하나**를 두고, 장애 조치 중에는 그 메일함에 클라이언트가 접근할 수 없어 동기화·갱신이 멈춘다고 설명해요(근거: 원서 요약 https://suchismita-deb.github.io/post/systemdesign/AlexXuBook2/DesignDistributedEmailService ). 메일은 "보냈는데 안 보인다", "지웠는데 다시 보인다" 같은 불일치가 사용자에게 바로 드러나서 일관성이 중요해요.
 
 ### 이메일 전달 가능성 (Email deliverability)
 
@@ -360,7 +360,7 @@ Gmail/Outlook 규모에서는 **IOPS(초당 입출력 횟수)**를 줄이려고 
 > | **DKIM** | 메일에 **전자 서명**을 붙여 위변조 여부를 검증 | TXT (공개키) |
 > | **DMARC** | SPF/DKIM 검증 **실패 시 처리 정책**(none/quarantine/reject)과 보고 주소 지정 | TXT |
 >
-> 사이트에는 DMARC가 빠져 있지만 실무에서는 셋을 함께 써요. Google과 Yahoo는 2024년 2월부터 **대량 발송자**(Gmail은 Gmail 계정으로 하루 5,000통 넘게 보내는 발송자를 기준으로 삼아요)에게 SPF, DKIM, DMARC를 모두 요구해요(근거: https://support.google.com/a/answer/81126 ). 워밍업 기간 "2~6주"는 사이트(원서) 기준이고, 업계 가이드도 대체로 몇 주~한 달 남짓을 제시하지만 발송량과 사업자에 따라 달라요.
+> 사이트에는 DMARC가 빠져 있지만 실무에서는 셋을 함께 써요. Google과 Yahoo는 2024년 2월부터 **대량 발송자**(Gmail은 Gmail 계정으로 하루 5,000통 넘게 보내는 발송자를 기준으로 삼아요)에게 SPF, DKIM, DMARC를 모두 요구해요(근거: https://support.google.com/a/answer/81126 ). 워밍업 기간 "2~6주"는 Amazon SES 문서도 같은 범위(메일 업체에 따라 약 2주~최대 6주)를 제시해요(근거: https://docs.aws.amazon.com/ses/latest/dg/dedicated-ip-warming.html ).
 
 ### 검색 (Search)
 

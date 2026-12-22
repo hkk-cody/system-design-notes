@@ -423,7 +423,7 @@ from(db:"telegraf")
 > | 델타 | (기준값) | 10 | 10 | 9 | 11 |
 > | 이중 델타 | (기준값) | 10 | **0** | **-1** | **2** |
 >
-> 수집 주기가 일정하면 이중 델타는 대부분 **0이나 아주 작은 수**라서 1~2비트로 표현돼요. Gorilla 논문은 이 방식으로 타임스탬프의 약 96%를 **1비트**로 저장했다고 보고해요. 값(value) 쪽은 이전 값과의 **XOR** 압축을 써서 약 59%의 값이 1비트(이전 값과 동일)로 저장되고, 전체적으로 데이터 포인트당 평균 **1.37바이트**(약 12배 축소)까지 줄였어요. (근거: https://www.vldb.org/pvldb/vol8/p1816-teller.pdf , 요약 https://jschaf.web.app/gorilla-time-series-database) 또 그림의 각 시점 라벨이 모두 "T0"인 것도 오류로 보여요 (T0, T1, T2… 이어야 자연스러워요).
+> 수집 주기가 일정하면 이중 델타는 대부분 **0이나 아주 작은 수**예요. 0이면 **1비트**, [-63, 64] 범위면 9비트(제어 비트 2 + 값 7)로 표현돼요. Gorilla 논문은 이 방식으로 타임스탬프의 약 96%를 **1비트**로 저장했다고 보고해요. 값(value) 쪽은 이전 값과의 **XOR** 압축을 써서 약 51%의 값이 1비트(이전 값과 동일)로 저장되고, 전체적으로 데이터 포인트당 평균 **1.37바이트**(약 12배 축소)까지 줄였어요. (근거: https://www.vldb.org/pvldb/vol8/p1816-teller.pdf , 요약 https://jschaf.web.app/gorilla-time-series-database) 또 그림의 각 시점 라벨이 모두 "T0"인 것도 오류로 보여요 (T0, T1, T2… 이어야 자연스러워요).
 
 #### 다운샘플링 (Down-sampling)
 
@@ -458,7 +458,7 @@ from(db:"telegraf")
 >
 > 다운샘플링 개념 자체는 맞지만, 숫자는 위 계산값이 정확해요.
 
-> 💡 **보충:** 실무에서는 평균만 남기면 순간적인 급등(spike)이 사라져요. 그래서 다운샘플링할 때 **min, max, sum, count**를 함께 저장하는 경우가 많아요 (예: Thanos, VictoriaMetrics의 다운샘플링).
+> 💡 **보충:** 실무에서는 평균만 남기면 순간적인 급등(spike)이 사라져요. 그래서 다운샘플링할 때 **min, max, sum, count**를 함께 저장하는 경우가 많아요 (예: Thanos의 다운샘플링은 count·sum·min·max·카운터 값을 함께 저장, https://thanos.io/tip/components/compact.md/). 반대로 VictoriaMetrics(Enterprise)의 다운샘플링은 구간마다 **마지막 샘플 하나만** 남겨요 (https://docs.victoriametrics.com/victoriametrics/#downsampling).
 
 #### 냉동 저장소 (Cold storage)
 

@@ -152,6 +152,8 @@
 >
 > 공식 규격: FIX Trading Community (https://www.fixtrading.org/)
 
+> ⚠️ **검토 (예시 메시지):** 위 메시지는 형식을 보여 주는 예시예요. 구분자 `|`를 실제 구분자 SOH(0x01)로 바꿔 계산하면 `BodyLength(9)`는 176이 아니라 **178**, `CheckSum(10)`은 128이 아니라 **126**이 나와요. 헤더 필수 필드인 `MsgSeqNum(34)`도 빠져 있어요. 그대로 보내면 거부되는 메시지라서 태그 읽는 법만 참고하면 돼요. (계산 코드: [answers.md 13번](answers.md#13-fix-프로토콜은-세션을-어떻게-관리하나요-순서-번호-재전송-bodylength와-checksum은-어떻게-동작하나요))
+
 ### 개략적 설계 (High-level design)
 
 ![개략적 설계](images/high-level-design.png)
