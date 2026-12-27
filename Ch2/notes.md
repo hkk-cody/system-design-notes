@@ -108,7 +108,7 @@
 
 ### 가정 (Assumptions)
 
-- **월간 능동 사용자(MAU, Monthly Active Users):** 3억 명
+- **월간 활성 사용자(MAU, Monthly Active Users):** 3억 명
 - 그중 **50%**가 매일 사용 (**DAU**, Daily Active Users)
 - 사용자당 하루 평균 트윗 **2건**
 - 트윗 중 **10%**에 미디어 포함
